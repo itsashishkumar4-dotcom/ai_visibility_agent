@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Visibility Audit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🤖 AI Visibility Audit</h1>
+            <p>Analyze your website's presence in AI-powered search and discovery systems</p>
+        </header>
+
+        <main class="main">
+            <!-- Audit Form -->
+            <section class="form-section">
+                <h2>New Audit</h2>
+                <form id="auditForm" class="audit-form">
+                    <div class="form-group">
+                        <label for="websiteUrl">Website URL *</label>
+                        <input 
+                            type="url" 
+                            id="websiteUrl" 
+                            name="url" 
+                            placeholder="https://example.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="socialUrls">Social Media URLs (optional)</label>
+                        <input 
+                            type="text" 
+                            id="socialUrls" 
+                            placeholder="https://twitter.com/example, https://linkedin.com/company/example"
+                            title="Comma-separated social URLs"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Start Audit</button>
+                </form>
+                <div id="formMessage" class="message"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2>Audit Results</h2>
+
+                <!-- Score Card -->
+                <div class="score-card">
+                    <div class="score-circle">
+                        <div class="score-value" id="scoreValue">0</div>
+                        <div class="score-label">AI Visibility</div>
+                    </div>
+                    <div class="score-details">
+                        <p><strong>Status:</strong> <span id="statusValue">-</span></p>
+                        <p><strong>URL:</strong> <span id="urlValue" style="word-break: break-all;">-</span></p>
+                        <p><strong>Audit ID:</strong> <span id="auditIdValue">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Download Links -->
+                <div class="download-section">
+                    <h3>Download Report</h3>
+                    <div class="button-group">
+                        <a id="pdfLink" href="#" class="btn btn-secondary" style="display: none;">📄 PDF Report</a>
+                        <a id="pptxLink" href="#" class="btn btn-secondary" style="display: none;">🎯 Executive Deck</a>
+                    </div>
+                </div>
+
+                <!-- Detailed Scores -->
+                <div class="scores-grid" id="scoresGrid">
+                    <!-- Dynamically filled -->
+                </div>
+
+                <!-- Strengths -->
+                <section class="finding-section">
+                    <h3>✓ Top Strengths</h3>
+                    <ul id="strengthsList" class="finding-list">
+                        <li>No strengths identified yet</li>
+                    </ul>
+                </section>
+
+                <!-- Issues -->
+                <section class="finding-section">
+                    <h3>✗ Critical Issues</h3>
+                    <ul id="issuesList" class="finding-list issue-list">
+                        <li>No issues identified yet</li>
+                    </ul>
+                </section>
+
+                <!-- Recommendations -->
+                <section class="finding-section">
+                    <h3>→ Recommendations</h3>
+                    <ol id="recommendationsList" class="finding-list">
+                        <li>No recommendations available yet</li>
+                    </ol>
+                </section>
+
+                <!-- Priority Actions -->
+                <section class="finding-section">
+                    <h3>🚀 Priority Actions</h3>
+                    <ol id="actionsList" class="finding-list priority-list">
+                        <li>No priority actions available yet</li>
+                    </ol>
+                </section>
+
+                <!-- Social Analysis -->
+                <section id="socialSection" class="finding-section" style="display: none;">
+                    <h3>📱 Social Media Analysis</h3>
+                    <div id="socialContent"></div>
+                </section>
+
+                <!-- Raw Summary -->
+                <section class="finding-section">
+                    <h3>Summary</h3>
+                    <div id="summaryContent" class="summary-box">
+                        <p>Loading summary...</p>
+                    </div>
+                </section>
+
+                <!-- Debug Info -->
+                <section class="debug-section">
+                    <h3>Debug Info</h3>
+                    <button class="btn btn-small" id="debugToggle">Show Debug Data</button>
+                    <pre id="debugContent" style="display: none;"></pre>
+                </section>
+
+                <!-- Back Button -->
+                <button class="btn btn-tertiary" onclick="resetForm()">← New Audit</button>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing audit... This may take a moment.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 AI Visibility Audit | Powered by MediaGuru</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
